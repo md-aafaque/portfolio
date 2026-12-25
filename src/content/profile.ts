@@ -55,8 +55,6 @@ export const skills: { group: string; items: string[] }[] = [
 ];
 
 export const resumes = [
-  { label: "Software engineer", region: "India", href: "/resume/Md_Aafaque_Tabish_Resume_SDE.pdf" },
-  { label: "AI engineer", region: "India", href: "/resume/Md_Aafaque_Tabish_Resume_AI.pdf" },
-  { label: "Software engineer", region: "UAE", href: "/resume/Md_Aafaque_Tabish_Resume_SDE_UAE.pdf" },
-  { label: "AI engineer", region: "UAE", href: "/resume/Md_Aafaque_Tabish_Resume_AI_UAE.pdf" },
+  { label: "Full-stack & AI engineer", region: "India", href: "/resume/Md_Aafaque_Tabish_Resume.pdf" },
+  { label: "Full-stack & AI engineer", region: "UAE", href: "/resume/Md_Aafaque_Tabish_Resume_UAE.pdf" },
 ];
