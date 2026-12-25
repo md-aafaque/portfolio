@@ -17,11 +17,12 @@ export const experience = [
     role: "Full-Stack Developer Intern",
     period: "Apr 2025 – Jun 2025",
     place: "Remote",
+    caseStudy: "/work/healvance-scribe-ai",
     points: [
-      "Built an end-to-end RAG pipeline: consultation audio transcribed with Whisper, documents read with PaddleOCR, vector retrieval, and an LLM clinical assistant whose retrieval caching cut API latency by 25%.",
-      "Designed a timeline-based clinical dashboard in React and Flask that brings consultations, diagnoses, medications and summaries into one patient view.",
-      "Architected offline-first sync with RxDB and MongoDB, so clinicians could keep working through outages.",
-      "Automated FHIR-compliant medical summaries from consultation transcripts and clinical documents.",
+      "Built the AI documentation pipeline: consultation audio transcribed with Whisper, prescriptions read with PaddleOCR, and an LLM that drafts a FHIR report for the doctor to verify.",
+      "Embedded only doctor-verified reports into Milvus, so the RAG clinical assistant answers from records a doctor has signed off.",
+      "Wrote 87% of the Flask + MongoDB backend (22 endpoints): JWT auth for doctors and patients, admin approval of new doctors through a Next.js admin app, and uploads to S3.",
+      "Connected the offline-first React + RxDB client to the new backend, so each doctor's patient data loads once and stays in the browser.",
     ],
   },
   {

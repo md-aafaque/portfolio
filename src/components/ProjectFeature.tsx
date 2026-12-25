@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Frame from "@/components/Frame";
+import ScribeDiagram from "@/components/ScribeDiagram";
 import StorageDiagram from "@/components/StorageDiagram";
 import { ArrowRight, External } from "@/components/icons";
 import type { Project } from "@/content/projects";
@@ -17,6 +18,8 @@ export default function ProjectFeature({ p, flip }: { p: Project; flip: boolean 
       <div className={`md:col-span-7 ${flip ? "md:order-2" : ""}`}>
         {shot ? (
           <Frame shot={shot} color={p.color} sizes="(min-width: 1240px) 640px, (min-width: 768px) 56vw, 92vw" />
+        ) : p.diagram === "scribe" ? (
+          <ScribeDiagram color={p.color} caption={false} scroll={false} />
         ) : (
           <StorageDiagram color={p.color} />
         )}

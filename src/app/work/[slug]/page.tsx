@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Frame from "@/components/Frame";
+import ScribeDiagram from "@/components/ScribeDiagram";
 import StorageDiagram from "@/components/StorageDiagram";
 import { ArrowLeft, ArrowRight, External } from "@/components/icons";
 import { getProject, projects } from "@/content/projects";
@@ -56,6 +57,7 @@ export default async function CaseStudy({ params }: Props) {
             {p.name}
           </h1>
           <p className="mt-6 max-w-[48ch] text-[19px] leading-relaxed text-mute sm:text-[21px]">{p.tagline}</p>
+          {p.links.length > 0 && (
           <div className="mt-8 flex flex-wrap gap-3">
             {p.links.map((l, i) => (
               <a
@@ -72,12 +74,17 @@ export default async function CaseStudy({ params }: Props) {
               </a>
             ))}
           </div>
+          )}
         </div>
       </header>
 
       <div className="wrap overflow-x-clip py-12 md:py-16">
         {hero ? (
           <Frame shot={hero} color={p.color} priority sizes="(min-width: 1240px) 1140px, 92vw" />
+        ) : p.diagram === "scribe" ? (
+          <div className="mx-auto max-w-[960px]">
+            <ScribeDiagram color={p.color} />
+          </div>
         ) : (
           <div className="mx-auto max-w-[860px]">
             <StorageDiagram color={p.color} />
@@ -118,7 +125,7 @@ export default async function CaseStudy({ params }: Props) {
           </div>
         </aside>
 
-        <div className="grid content-start gap-16 lg:col-span-8">
+        <div className="grid min-w-0 content-start gap-16 lg:col-span-8 [&>*]:min-w-0">
           <section>
             <h2 className="font-display text-2xl font-semibold tracking-tight">Overview</h2>
             <div className="mt-5 grid gap-4 text-[17px] leading-relaxed text-ink/85">
@@ -142,6 +149,37 @@ export default async function CaseStudy({ params }: Props) {
               ))}
             </ul>
           </section>
+
+          {p.walkthrough && (
+            <section>
+              <h2 className="font-display text-2xl font-semibold tracking-tight">{p.walkthrough.title}</h2>
+              <p className="mt-3 text-[16px] leading-relaxed text-mute">{p.walkthrough.intro}</p>
+              <ol className="mt-8 grid gap-4">
+                {p.walkthrough.stages.map((stage, i) => (
+                  <li key={stage.title} className="rounded-2xl border border-line bg-surface p-6 sm:p-7">
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-mono text-[13px]" style={{ color: p.color }}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-display text-[19px] font-semibold leading-snug tracking-tight">{stage.title}</h3>
+                    </div>
+                    <p className="mt-3 text-[16px] leading-relaxed text-ink/80 sm:pl-[2.1rem]">{stage.body}</p>
+                    <ul className="mt-4 flex flex-wrap gap-2 sm:pl-[2.1rem]">
+                      {stage.tech.map((t) => (
+                        <li
+                          key={t}
+                          className="rounded-md border px-2.5 py-1 font-mono text-[12.5px]"
+                          style={{ borderColor: `${p.color}40`, color: p.color, background: `${p.color}0d` }}
+                        >
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
 
           {p.decisions.length > 0 && (
             <section>

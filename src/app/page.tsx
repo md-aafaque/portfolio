@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Frame from "@/components/Frame";
 import ProjectFeature from "@/components/ProjectFeature";
 import ProjectTile from "@/components/ProjectTile";
@@ -89,7 +90,7 @@ export default function Home() {
 
       {/* Featured work */}
       <section id="work" className="wrap scroll-mt-24 py-16 md:py-24">
-        <SectionHead kicker="Selected work" title="Products I built, end to end" />
+        <SectionHead kicker="Selected work" title="Products and AI systems I've built" />
         <div className="mt-12 grid gap-8 md:gap-10">
           {featured.map((p, i) => (
             <ProjectFeature key={p.slug} p={p} flip={i % 2 === 1} />
@@ -138,6 +139,14 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
+                {"caseStudy" in e && e.caseStudy && (
+                  <Link
+                    href={e.caseStudy}
+                    className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-4 text-[14.5px] font-medium text-ink transition-colors hover:border-white/30"
+                  >
+                    Read the case study <ArrowRight />
+                  </Link>
+                )}
               </li>
             ))}
           </ol>

@@ -2,6 +2,7 @@
 // When a number changes, change it here: the home page and the case study both read it.
 
 export type Shot = { src: string; alt: string; w: number; h: number };
+export type Stage = { title: string; body: string; tech: string[] };
 export type Metric = { value: string; label: string; note?: string };
 export type Decision = { title: string; body: string };
 export type Link = { label: string; href: string };
@@ -12,7 +13,7 @@ export type Project = {
   kicker: string;
   tagline: string;
   color: string;
-  status: "Live" | "In progress" | "Code only";
+  status: "Live" | "In progress" | "Code only" | "Private code";
   featured: boolean;
   summary: string[];
   built: string[];
@@ -22,9 +23,113 @@ export type Project = {
   links: Link[];
   shots: Shot[];
   note?: string;
+  /** A drawn diagram, shown where a project without screenshots would show one. */
+  diagram?: "scribe";
+  /** Screens described in words, for work whose product can't be shown. */
+  walkthrough?: { title: string; intro: string; stages: Stage[] };
 };
 
 export const projects: Project[] = [
+  {
+    // Internship work. The product and code are private, so there are no screenshots: every detail below
+    // was checked against the repository as of my last commit (27 Jun 2025).
+    slug: "healvance-scribe-ai",
+    name: "HealVance Scribe AI",
+    kicker: "Internship · Apr – Jun 2025",
+    tagline: "An AI scribe for doctors: a consultation recording and a prescription go in, and a structured FHIR report comes out for the doctor to verify.",
+    color: "#22c1d6",
+    status: "Private code",
+    featured: true,
+    summary: [
+      "HealVance Scribe AI is an AI medical scribe from an early-stage health startup. After a consultation, the doctor uploads the recording and the prescription. Speech recognition, OCR and an LLM turn them into a structured FHIR report, which the doctor edits and signs off before it joins the patient's record and the assistant's search index.",
+      "I was a full-stack intern on a team of two developers; a third joined in June to handle deployment. I built the backend, the pipeline from upload to verified report, the clinical assistant, the doctor and admin sign-up flows, and the React screens that use them.",
+    ],
+    built: [
+      "A Flask API on MongoDB with 22 endpoints, every route the backend had when I left: accounts, report processing, verification and chat.",
+      "The pipeline from upload to verified report: S3 storage, Whisper transcription through Deepgram, PaddleOCR, and an LLM that writes FHIR documents.",
+      "The verification gate and the vector index: doctor sign-off, all-MiniLM-L6-v2 embeddings and Milvus.",
+      "The clinical assistant: retrieval filtered to one patient's verified reports, with the recent conversation as context.",
+      "Accounts and access: scrypt-hashed passwords, JWT sessions for doctors and patients, doctor approval and a Next.js admin console.",
+      "The React side: the patient session and dashboard, the report review and edit screen, the FHIR report renderer on the timeline, and the RxDB import that keeps each record in the browser.",
+    ],
+    decisions: [
+      {
+        title: "Verify before the assistant can see it",
+        body: "A generated report stays unverified until the doctor approves it, and only then is it embedded into Milvus, so the assistant answers from what a doctor has checked, never from a raw draft. The first version embedded reports straight after processing; I moved that behind verification on 19 May.",
+      },
+      {
+        title: "Retrieval scoped to one patient",
+        body: "Every vector carries its patient's ID and every search filters on it, so a question about one patient is only ever answered from that patient's notes.",
+      },
+      {
+        title: "Reports in FHIR, not free text",
+        body: "The LLM fills a FHIR DocumentReference in JSON mode, so a generated report has the same shape as the hospital records the app already shows, and sits on the same timeline.",
+      },
+      {
+        title: "A person approves every doctor",
+        body: "In a medical app anyone can claim to be a doctor, so a new account stays locked until an admin approves it in a separate console.",
+      },
+      {
+        title: "Load the OCR model once",
+        body: "PaddleOCR's models are slow to load, so the engine is created once per server process and reused for every prescription, instead of being rebuilt on each request.",
+      },
+      {
+        title: "Fetch once, then read locally",
+        body: "The doctor's records are imported into the browser's RxDB database the first time and kept there, so a reload reads them locally instead of calling the API again.",
+      },
+    ],
+    metrics: [
+      { value: "22", label: "API endpoints, every route in the backend when I left" },
+      { value: "87%", label: "of the backend's code written by me", note: "Counted by line from the git history on my last day." },
+      { value: "35 of 57", label: "commits during my internship", note: "April to June 2025, not counting merges." },
+    ],
+    stack: ["Flask", "MongoDB", "React", "RxDB", "Next.js", "Whisper (Deepgram)", "PaddleOCR", "Azure OpenAI", "Sentence Transformers", "Milvus", "FHIR", "AWS S3", "JWT"],
+    links: [],
+    shots: [],
+    note: "The product and its code are private, so this page has no screenshots and no code: the walkthrough describes each screen and what runs underneath it. The patient timeline and the hospital-record connectors came from the codebase the team started from; everything under What I built is what I added. I'm happy to go into the details in an interview.",
+    diagram: "scribe",
+    walkthrough: {
+      title: "Inside the product",
+      intro: "Every screen a doctor moves through, and what runs underneath it.",
+      stages: [
+        {
+          title: "Sign-up, with a human in the loop",
+          body: "A doctor signs up with their doctor ID and details. The API stores the account in MongoDB with the password hashed with scrypt and the account locked. Until an admin approves it, login returns 403 and the screen says the account is still pending, instead of failing silently.",
+          tech: ["Flask", "MongoDB", "scrypt", "403 until approved"],
+        },
+        {
+          title: "An admin console that decides who gets in",
+          body: "Approvals happen in a separate Next.js app that lists pending doctors and approves each one with a single API call. Creating an admin account needs a server-side secret token, and admin sessions are JWTs carried in cookies, which the console validates against the API.",
+          tech: ["Next.js", "JWT in cookies", "secret-token sign-up"],
+        },
+        {
+          title: "A patient record that lives in the browser",
+          body: "On an 8-hour session, the doctor opens a patient by ID and name, which issues a separate patient token that expires after an hour. The first time, the app pulls the doctor's records from the API and imports them into the browser's RxDB database; from then on the dashboard, timeline and reports read locally, so a reload doesn't wait on the network.",
+          tech: ["React", "RxDB", "8-hour and 1-hour JWTs"],
+        },
+        {
+          title: "One consultation, two files",
+          body: "On the Reports page, each consultation is an entry with two inputs: the recorded conversation (MP3, M4A, WAV or MP4) and a photo or scan of the prescription. Both are type-checked, given random UUID names and stored in S3 under separate audio and prescription prefixes before any model runs.",
+          tech: ["AWS S3", "UUID keys", "type checks"],
+        },
+        {
+          title: "From voice and paper to FHIR",
+          body: "Whisper large, through Deepgram, transcribes the recording straight from S3 with punctuation and smart formatting. PaddleOCR reads the prescription, with text-angle classification for tilted photos, on an engine loaded once per server process. An LLM in JSON mode then fuses transcript and prescription into a FHIR DocumentReference with 17 clinical sections, from chief complaint and vitals to assessment and plan, with medications as MedicationStatement and problems as Condition resources.",
+          tech: ["Whisper large · Deepgram", "PaddleOCR", "Azure OpenAI · JSON mode", "FHIR DocumentReference"],
+        },
+        {
+          title: "The doctor signs off, and only then can the assistant use it",
+          body: "Every draft is saved as unverified and opens in a review screen where each section reads as plain text and turns into an editor in place. Verifying is the only way into the assistant's search index: the report is embedded with all-MiniLM-L6-v2 as a normalised 384-dimension vector and written to Milvus, and if a doctor edits a report after verifying it, the new text is embedded again.",
+          tech: ["review and edit", "all-MiniLM-L6-v2", "Milvus"],
+        },
+        {
+          title: "Ask the record",
+          body: "In the assistant, the doctor asks about the patient in plain English. The question is embedded the same way and searched in Milvus over an IVF_FLAT index, filtered to that patient, so only their notes can reach the prompt. The top five matches and the last five messages go to the LLM, which answers from records a doctor has already signed off.",
+          tech: ["RAG", "Milvus · IVF_FLAT", "per-patient filter", "top 5 matches + last 5 messages"],
+        },
+      ],
+    },
+  },
   {
     slug: "treeify",
     name: "Treeify",
