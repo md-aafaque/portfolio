@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import Frame from "@/components/Frame";
 import ScribeDiagram from "@/components/ScribeDiagram";
@@ -11,9 +12,12 @@ export default function ProjectFeature({ p, flip }: { p: Project; flip: boolean 
   return (
     <article
       className="relative grid items-center gap-10 overflow-hidden rounded-3xl border border-line p-6 sm:p-8 md:grid-cols-12 md:gap-12 md:p-12"
-      style={{
-        background: `radial-gradient(900px 480px at ${flip ? "100%" : "0%"} 0%, ${p.color}1c, transparent 62%), var(--color-surface)`,
-      }}
+      style={
+        {
+          "--accent": p.color,
+          background: `radial-gradient(900px 480px at ${flip ? "100%" : "0%"} 0%, ${p.color}1c, transparent 62%), var(--color-surface)`,
+        } as CSSProperties
+      }
     >
       <div className={`md:col-span-7 ${flip ? "md:order-2" : ""}`}>
         {shot ? (
@@ -25,7 +29,7 @@ export default function ProjectFeature({ p, flip }: { p: Project; flip: boolean 
         )}
       </div>
       <div className="md:col-span-5">
-        <p className="flex items-center gap-2 font-mono text-[13px]" style={{ color: p.color }}>
+        <p className="tone flex items-center gap-2 font-mono text-[13px]">
           <span className="size-2 rounded-full" style={{ background: p.color, boxShadow: `0 0 12px ${p.color}` }} />
           {p.kicker}
         </p>
@@ -36,7 +40,7 @@ export default function ProjectFeature({ p, flip }: { p: Project; flip: boolean 
             {p.metrics.slice(0, 2).map((m) => (
               <div key={m.label} className="border-l-2 pl-4" style={{ borderColor: `${p.color}80` }}>
                 <dt className="sr-only">{m.label}</dt>
-                <dd className="font-display text-2xl font-semibold" style={{ color: p.color }}>{m.value}</dd>
+                <dd className="tone font-display text-2xl font-semibold">{m.value}</dd>
                 <dd className="mt-1 text-[13.5px] leading-snug text-mute">{m.label}</dd>
               </div>
             ))}
@@ -45,7 +49,7 @@ export default function ProjectFeature({ p, flip }: { p: Project; flip: boolean 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
             href={`/work/${p.slug}`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-[15px] font-semibold text-bg transition-transform hover:-translate-y-0.5"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-[15px] font-semibold text-[#09090b] transition-transform hover:-translate-y-0.5"
             style={{ background: p.color }}
           >
             Case study <ArrowRight />
@@ -54,7 +58,7 @@ export default function ProjectFeature({ p, flip }: { p: Project; flip: boolean 
             <a
               key={l.href}
               href={l.href}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line px-4 text-[15px] text-mute transition-colors hover:border-white/25 hover:text-ink"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line px-4 text-[15px] text-mute transition-colors hover:border-edge hover:text-ink"
             >
               {l.label} <External />
             </a>

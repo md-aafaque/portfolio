@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/projects";
@@ -8,7 +9,7 @@ export default function ProjectTile({ p }: { p: Project }) {
   return (
     <Link
       href={`/work/${p.slug}`}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-white/20"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-edge"
     >
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-raised">
         {shot && (
@@ -24,7 +25,7 @@ export default function ProjectTile({ p }: { p: Project }) {
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="flex items-center justify-between gap-3 font-mono text-[12.5px] text-faint">
-          <span style={{ color: p.color }}>{p.status}</span>
+          <span className="tone" style={{ "--accent": p.color } as CSSProperties}>{p.status}</span>
         </p>
         <h3 className="mt-2 font-display text-xl font-semibold tracking-tight">{p.name}</h3>
         <p className="mt-2 flex-1 text-[15px] leading-relaxed text-mute">{p.tagline}</p>

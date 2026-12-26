@@ -18,7 +18,7 @@ export default function Frame({
   className?: string;
 }) {
   return (
-    <figure className={`relative ${className}`}>
+    <figure className={`${/\b(absolute|fixed|sticky)\b/.test(className) ? "" : "relative"} ${className}`}>
       {glow && (
         <div
           aria-hidden
@@ -26,11 +26,11 @@ export default function Frame({
           style={{ background: `radial-gradient(55% 55% at 50% 50%, ${color}40, transparent 72%)` }}
         />
       )}
-      <div className="relative overflow-hidden rounded-xl border border-white/10 bg-raised shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
-        <div className="flex items-center gap-1.5 border-b border-white/[0.07] bg-white/[0.03] px-3 py-2" aria-hidden>
-          <span className="size-2.5 rounded-full bg-white/15" />
-          <span className="size-2.5 rounded-full bg-white/15" />
-          <span className="size-2.5 rounded-full bg-white/15" />
+      <div className="relative overflow-hidden rounded-xl border border-frame bg-raised shadow-[0_30px_80px_-20px_var(--frame-shadow)]">
+        <div className="flex items-center gap-1.5 border-b border-hairline bg-glass px-3 py-2" aria-hidden>
+          <span className="size-2.5 rounded-full bg-dot" />
+          <span className="size-2.5 rounded-full bg-dot" />
+          <span className="size-2.5 rounded-full bg-dot" />
         </div>
         <Image
           src={shot.src}

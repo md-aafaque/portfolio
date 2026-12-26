@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GitHub } from "@/components/icons";
+import ThemeToggle from "@/components/ThemeToggle";
 import { profile } from "@/content/profile";
 
 const items = [
@@ -11,8 +12,8 @@ const items = [
 
 export default function Nav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-bg/75 backdrop-blur-md">
-      <nav className="wrap flex h-16 items-center gap-6" aria-label="Main">
+    <header className="sticky top-0 z-40 border-b border-hairline bg-bg/75 backdrop-blur-md">
+      <nav className="wrap flex h-16 items-center gap-2 sm:gap-6" aria-label="Main">
         <Link href="/" className="group flex items-center gap-3 font-display text-[15px] font-semibold tracking-tight">
           <span className="grid size-8 place-items-center rounded-lg bg-ink text-[13px] font-bold text-bg transition-transform group-hover:-rotate-6">
             MA
@@ -21,20 +22,23 @@ export default function Nav() {
         </Link>
         <ul className="ml-auto flex items-center gap-1 text-[14px] text-mute">
           {items.map((i) => (
-            <li key={i.href} className={i.label === "Skills" ? "hidden md:block" : undefined}>
-              <Link href={i.href} className="rounded-lg px-3 py-2 transition-colors hover:bg-white/5 hover:text-ink">
+            <li key={i.href} className={i.label === "Skills" ? "hidden md:block" : i.label === "Resume" ? "hidden min-[400px]:block" : undefined}>
+              <Link href={i.href} className="rounded-lg px-2 py-2 transition-colors sm:px-3 hover:bg-hover hover:text-ink">
                 {i.label}
               </Link>
             </li>
           ))}
         </ul>
-        <a
-          href={profile.github}
-          className="grid size-10 place-items-center rounded-lg border border-line text-mute transition-colors hover:border-white/25 hover:text-ink"
-          aria-label="GitHub profile"
-        >
-          <GitHub />
-        </a>
+        <div className="flex shrink-0 items-center gap-2">
+          <ThemeToggle />
+          <a
+            href={profile.github}
+            className="grid size-9 place-items-center rounded-lg border border-line text-mute transition-colors hover:border-edge hover:text-ink sm:size-10"
+            aria-label="GitHub profile"
+          >
+            <GitHub />
+          </a>
+        </div>
       </nav>
     </header>
   );

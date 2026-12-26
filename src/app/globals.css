@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* Dark is the default; [data-theme="light"] on <html> (set before paint in layout.tsx) switches every token. */
 @theme {
   --color-bg: #09090b;
   --color-surface: #111115;
@@ -8,6 +9,13 @@
   --color-ink: #f2f2f5;
   --color-mute: #a3a3ae;
   --color-faint: #71717d;
+  /* Translucent layers, so one class reads right on either theme. */
+  --color-hairline: rgb(255 255 255 / 0.06);
+  --color-glass: rgb(255 255 255 / 0.03);
+  --color-hover: rgb(255 255 255 / 0.05);
+  --color-frame: rgb(255 255 255 / 0.1);
+  --color-dot: rgb(255 255 255 / 0.15);
+  --color-edge: rgb(255 255 255 / 0.28);
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -15,7 +23,39 @@
 
 :root {
   color-scheme: dark;
+  --frame-shadow: rgb(0 0 0 / 0.8);
 }
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f6f6f8;
+  --color-surface: #ffffff;
+  --color-raised: #f1f1f4;
+  --color-line: #e2e2e8;
+  --color-ink: #0c0c10;
+  --color-mute: #4f4f59;
+  --color-faint: #6b6b76;
+  --color-hairline: rgb(12 12 16 / 0.08);
+  --color-glass: rgb(12 12 16 / 0.025);
+  --color-hover: rgb(12 12 16 / 0.05);
+  --color-frame: rgb(12 12 16 / 0.1);
+  --color-dot: rgb(12 12 16 / 0.16);
+  --color-edge: rgb(12 12 16 / 0.3);
+  --frame-shadow: rgb(24 24 48 / 0.16);
+}
+
+/* A project's colour as text (set --accent on an ancestor). Bright accents like mint
+   are unreadable on white, so the light theme caps their lightness, keeping the hue. */
+.tone { color: var(--accent); }
+:root[data-theme="light"] .tone { color: color-mix(in oklab, var(--accent) 55%, #000); }
+@supports (color: oklch(from red l c h)) {
+  :root[data-theme="light"] .tone { color: oklch(from var(--accent) min(l, 0.52) c h); }
+}
+
+/* The theme toggle shows the sun in dark mode and the moon in light mode. */
+.theme-moon { display: none; }
+:root[data-theme="light"] .theme-sun { display: none; }
+:root[data-theme="light"] .theme-moon { display: block; }
 
 html {
   background: var(--color-bg);
@@ -32,12 +72,12 @@ body {
 }
 
 ::selection {
-  background: #f2f2f5;
-  color: #09090b;
+  background: var(--color-ink);
+  color: var(--color-bg);
 }
 
 :focus-visible {
-  outline: 2px solid #f2f2f5;
+  outline: 2px solid var(--color-ink);
   outline-offset: 3px;
   border-radius: 6px;
 }

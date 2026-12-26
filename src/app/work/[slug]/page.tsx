@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -38,8 +39,8 @@ export default async function CaseStudy({ params }: Props) {
   const [hero, ...gallery] = p.shots;
 
   return (
-    <article>
-      <header className="relative overflow-hidden border-b border-white/[0.06]">
+    <article style={{ "--accent": p.color } as CSSProperties}>
+      <header className="relative overflow-hidden border-b border-hairline">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
@@ -49,7 +50,7 @@ export default async function CaseStudy({ params }: Props) {
           <Link href="/#work" className="inline-flex min-h-11 items-center gap-2 text-[14px] text-mute hover:text-ink">
             <ArrowLeft /> All work
           </Link>
-          <p className="mt-8 flex items-center gap-2 font-mono text-[13px]" style={{ color: p.color }}>
+          <p className="tone mt-8 flex items-center gap-2 font-mono text-[13px]">
             <span className="size-2 rounded-full" style={{ background: p.color, boxShadow: `0 0 12px ${p.color}` }} />
             {p.kicker} · {p.status}
           </p>
@@ -65,8 +66,8 @@ export default async function CaseStudy({ params }: Props) {
                 href={l.href}
                 className={
                   i === 0
-                    ? "inline-flex min-h-12 items-center gap-2 rounded-xl px-5 text-[15px] font-semibold text-bg transition-transform hover:-translate-y-0.5"
-                    : "inline-flex min-h-12 items-center gap-2 rounded-xl border border-line px-5 text-[15px] text-ink transition-colors hover:border-white/30"
+                    ? "inline-flex min-h-12 items-center gap-2 rounded-xl px-5 text-[15px] font-semibold text-[#09090b] transition-transform hover:-translate-y-0.5"
+                    : "inline-flex min-h-12 items-center gap-2 rounded-xl border border-line px-5 text-[15px] text-ink transition-colors hover:border-edge"
                 }
                 style={i === 0 ? { background: p.color } : undefined}
               >
@@ -102,7 +103,7 @@ export default async function CaseStudy({ params }: Props) {
                   {p.metrics.map((m) => (
                     <div key={m.label} className="border-l-2 pl-4" style={{ borderColor: `${p.color}80` }}>
                       <dt className="sr-only">{m.label}</dt>
-                      <dd className="font-display text-[30px] font-semibold leading-none" style={{ color: p.color }}>
+                      <dd className="tone font-display text-[30px] font-semibold leading-none">
                         {m.value}
                       </dd>
                       <dd className="mt-2 text-[15px] leading-snug text-ink/85">{m.label}</dd>
@@ -158,7 +159,7 @@ export default async function CaseStudy({ params }: Props) {
                 {p.walkthrough.stages.map((stage, i) => (
                   <li key={stage.title} className="rounded-2xl border border-line bg-surface p-6 sm:p-7">
                     <div className="flex items-baseline gap-4">
-                      <span className="font-mono text-[13px]" style={{ color: p.color }}>
+                      <span className="tone font-mono text-[13px]">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <h3 className="font-display text-[19px] font-semibold leading-snug tracking-tight">{stage.title}</h3>
@@ -168,8 +169,8 @@ export default async function CaseStudy({ params }: Props) {
                       {stage.tech.map((t) => (
                         <li
                           key={t}
-                          className="rounded-md border px-2.5 py-1 font-mono text-[12.5px]"
-                          style={{ borderColor: `${p.color}40`, color: p.color, background: `${p.color}0d` }}
+                          className="tone rounded-md border px-2.5 py-1 font-mono text-[12.5px]"
+                          style={{ borderColor: `${p.color}40`, background: `${p.color}0d` }}
                         >
                           {t}
                         </li>
@@ -208,14 +209,14 @@ export default async function CaseStudy({ params }: Props) {
         </div>
       </div>
 
-      <nav aria-label="Next project" className="border-t border-white/[0.06]">
+      <nav aria-label="Next project" className="border-t border-hairline">
         <Link
           href={`/work/${next.slug}`}
           className="wrap group flex items-center justify-between gap-6 py-12 md:py-16"
         >
           <span>
             <span className="font-mono text-[13px] text-faint">Next project</span>
-            <span className="mt-2 block font-display text-3xl font-semibold tracking-tight md:text-5xl" style={{ color: next.color }}>
+            <span className="tone mt-2 block font-display text-3xl font-semibold tracking-tight md:text-5xl" style={{ "--accent": next.color } as CSSProperties}>
               {next.name}
             </span>
           </span>

@@ -2,7 +2,7 @@ import { profile } from "@/content/profile";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/[0.06]">
+    <footer className="border-t border-hairline">
       <div className="wrap flex flex-col gap-3 py-10 text-[14px] text-faint sm:flex-row sm:items-center sm:justify-between">
         <p>© 2026 {profile.name}. Built with Next.js, deployed on Vercel.</p>
         <p className="flex gap-5">

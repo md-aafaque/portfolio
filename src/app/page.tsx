@@ -25,7 +25,7 @@ export default function Home() {
               "radial-gradient(700px 420px at 85% 10%, #f9731614, transparent 70%), radial-gradient(800px 500px at 10% 0%, #22c55e10, transparent 70%)",
           }}
         />
-        <div className="wrap relative grid items-center gap-12 pb-20 pt-14 md:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-28">
+        <div className="wrap relative grid items-center gap-12 pb-16 pt-12 md:pt-16 lg:grid-cols-12 lg:gap-8 lg:pb-24">
           <div className="lg:col-span-6">
             <p className="rise font-mono text-[13px] text-mute">
               {profile.name} · {profile.role}
@@ -43,13 +43,13 @@ export default function Home() {
               </a>
               <a
                 href="#resume"
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line px-5 text-[15px] font-medium text-ink transition-colors hover:border-white/30"
+                className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line px-5 text-[15px] font-medium text-ink transition-colors hover:border-edge"
               >
                 <Download /> Resume
               </a>
               <a
                 href={profile.linkedin}
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line px-4 text-[15px] text-mute transition-colors hover:border-white/30 hover:text-ink"
+                className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line px-4 text-[15px] text-mute transition-colors hover:border-edge hover:text-ink"
               >
                 <LinkedIn /> LinkedIn
               </a>
@@ -109,7 +109,7 @@ export default function Home() {
       </section>
 
       {/* Experience */}
-      <section id="experience" className="scroll-mt-24 border-y border-white/[0.06] bg-surface">
+      <section id="experience" className="scroll-mt-24 border-y border-hairline bg-surface">
         <div className="wrap grid gap-12 py-16 md:py-24 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHead kicker="Experience" title="Where I've worked" />
@@ -142,7 +142,7 @@ export default function Home() {
                 {"caseStudy" in e && e.caseStudy && (
                   <Link
                     href={e.caseStudy}
-                    className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-4 text-[14.5px] font-medium text-ink transition-colors hover:border-white/30"
+                    className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-4 text-[14.5px] font-medium text-ink transition-colors hover:border-edge"
                   >
                     Read the case study <ArrowRight />
                   </Link>
@@ -200,13 +200,13 @@ export default function Home() {
                 </a>
                 <a
                   href={profile.linkedin}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line px-5 text-[15px] text-ink transition-colors hover:border-white/30"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line px-5 text-[15px] text-ink transition-colors hover:border-edge"
                 >
                   <LinkedIn /> LinkedIn
                 </a>
                 <a
                   href={profile.github}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line px-5 text-[15px] text-ink transition-colors hover:border-white/30"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line px-5 text-[15px] text-ink transition-colors hover:border-edge"
                 >
                   <GitHub /> GitHub
                 </a>
@@ -219,7 +219,7 @@ export default function Home() {
                   <li key={r.href}>
                     <a
                       href={r.href}
-                      className="flex min-h-14 items-center justify-between gap-4 rounded-xl border border-line bg-bg/60 px-5 transition-colors hover:border-white/30"
+                      className="flex min-h-14 items-center justify-between gap-4 rounded-xl border border-line bg-bg/60 px-5 transition-colors hover:border-edge"
                     >
                       <span>
                         <span className="font-medium">{r.label}</span>

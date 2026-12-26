@@ -260,21 +260,21 @@ export const projects: Project[] = [
   {
     slug: "jarwizz",
     name: "Jarwizz",
-    kicker: "Personal project",
-    tagline: "A voice assistant that runs on a laptop, plans its own steps, and asks before anything it can't undo.",
+    kicker: "Open-source AI assistant",
+    tagline: "An AI assistant that lives on your machine: it plans the steps, works your browser, desktop and inbox, and never does what it can't undo without your yes.",
     color: "#33ffa4",
     status: "Live",
     featured: true,
     summary: [
-      "Jarwizz turns spoken or typed commands into plans, and carries them out in the browser, on the desktop or in Gmail. Speech recognition, the voice and the model all run on the laptop.",
-      "The model plans, but code decides what is safe: anything that can't be undone waits for a yes.",
+      "Jarwizz is an AI assistant that lives on your machine. Tell it what you need, out loud or in writing, and it plans the steps, works your browser, desktop and Gmail, and reports back in its own voice.",
+      "Its brain runs on the laptop's own graphics card, not in someone else's data centre: a 4B-parameter vision model plans, Whisper listens and Piper speaks. The model plans, but code decides what's safe, so nothing it can't undo happens without your word.",
     ],
     built: [
-      "A planner: fixed rules for simple commands, and a 4-bit, 4B-parameter vision model on llama.cpp for the rest.",
+      "A planner that turns a request into steps: fixed rules for simple commands, and a 4-bit, 4B-parameter vision model on llama.cpp for the rest.",
       "Guardrails in code that give every step a risk tier. The model's label can raise a tier, never lower it.",
       "An approval gateway that answers to a click or a spoken yes, and a Stop that cancels everything still waiting.",
       "Channels for the browser (Playwright), the desktop, Gmail and job postings.",
-      "A local voice pipeline with Whisper and Piper, a floating orb that reacts to the voice, and a dashboard.",
+      "A local voice loop: Whisper hears you, Piper answers in its own voice, and a floating orb reacts as it listens and speaks, next to a dashboard of every plan.",
       "A mock mode that fakes the model, browser, desktop and Gmail, so the full app runs in CI.",
     ],
     decisions: [
