@@ -52,6 +52,22 @@
   :root[data-theme="light"] .tone { color: oklch(from var(--accent) min(l, 0.52) c h); }
 }
 
+/* The logo's node: cyan, a shade deeper on white. Hovering the brand link redraws the line,
+   then the node pings. Reduced motion turns this off with every other animation. */
+:root { --logo-node: #22c1d6; }
+:root[data-theme="light"] { --logo-node: #0eaec4; }
+.logo-m, .logo-bar { stroke-dasharray: 1 2; }
+.logo-ping { opacity: 0; transform-box: fill-box; transform-origin: center; }
+@media (hover: hover) {
+  .group:hover .logo-m { animation: logo-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .group:hover .logo-bar { animation: logo-draw 0.25s ease-out 0.6s both; }
+  .group:hover .logo-ping { animation: logo-ping 0.8s ease-out 0.75s; }
+}
+.group:focus-visible .logo-m { animation: logo-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.group:focus-visible .logo-bar { animation: logo-draw 0.25s ease-out 0.6s both; }
+@keyframes logo-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes logo-ping { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(2.4); } }
+
 /* The theme toggle shows the sun in dark mode and the moon in light mode. */
 .theme-moon { display: none; }
 :root[data-theme="light"] .theme-sun { display: none; }

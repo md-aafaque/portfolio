@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GitHub } from "@/components/icons";
+import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import { profile } from "@/content/profile";
 
@@ -14,10 +15,12 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-40 border-b border-hairline bg-bg/75 backdrop-blur-md">
       <nav className="wrap flex h-16 items-center gap-2 sm:gap-6" aria-label="Main">
-        <Link href="/" className="group flex items-center gap-3 font-display text-[15px] font-semibold tracking-tight">
-          <span className="grid size-8 place-items-center rounded-lg bg-ink text-[13px] font-bold text-bg transition-transform group-hover:-rotate-6">
-            MA
-          </span>
+        <Link
+          href="/"
+          aria-label={`${profile.name}, home`}
+          className="group flex shrink-0 items-center gap-3 font-display text-[15px] font-semibold tracking-tight"
+        >
+          <Logo className="size-7" />
           <span className="hidden sm:inline">{profile.name}</span>
         </Link>
         <ul className="ml-auto flex items-center gap-1 text-[14px] text-mute">
